@@ -2,10 +2,10 @@
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
         xmlns:baseForm="https://soap.api.nav.gov.hu/definitions/model/2.0/baseForm/1.0"
         xmlns:meta="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
-        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.28"
+        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.33.0"
         xmlns:xs="http://www.w3.org/2001/XMLSchema"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.28">
+        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.33.0">
    <import namespace="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
            schemaLocation="form_xsd_metaschema.xsd"/>
    <import namespace="https://soap.api.nav.gov.hu/definitions/model/2.0/baseForm/1.0"
@@ -15720,14 +15720,6 @@
                <documentation>Ügyfél jellege: (SZUBJ_UGYF_JELLEG)</documentation>
             </annotation>
          </element>
-         <element name="Field_1B0001B003A"
-                  minOccurs="0"
-                  type="tns:Enum_NAV_PMT25_0A0001H001A"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Megkísérelt ügylet: (SZUBJ_UGYF_MEGKIS_UGYLET)</documentation>
-            </annotation>
-         </element>
       </all>
    </complexType>
    <complexType name="FieldGroup_NAV_PMT25_120039_Type">
@@ -18009,7 +18001,6 @@
             <simpleType>
                <restriction base="decimal">
                   <totalDigits value="10"/>
-                  <fractionDigits value="0"/>
                </restriction>
             </simpleType>
          </element>
@@ -18030,7 +18021,6 @@
             <simpleType>
                <restriction base="decimal">
                   <totalDigits value="10"/>
-                  <fractionDigits value="0"/>
                </restriction>
             </simpleType>
          </element>
@@ -23688,6 +23678,14 @@
          <documentation>Csalás mint kockázatot megalapozó indikátor - Jóváírás</documentation>
       </annotation>
       <all>
+         <element name="Field_1CXXXXB012A"
+                  minOccurs="0"
+                  type="tns:Enum_NAV_PMT25_0A0001H001A"
+                  meta:metaType="FieldMetaType">
+            <annotation>
+               <documentation>Megkísérelt ügylet: (SZUBJ_IND_MEGKIS_UGYL_JOVAIRAS)</documentation>
+            </annotation>
+         </element>
          <element name="Field_1CXXXXB002A"
                   minOccurs="0"
                   meta:metaType="FieldMetaType">
@@ -23820,6 +23818,20 @@
                <documentation>Csalást megalapozó jelzés: (SZUBJ_IND_CSALAS_MEGALAP)</documentation>
             </annotation>
          </element>
+         <element name="Field_1CXXXXC029A"
+                  minOccurs="0"
+                  meta:metaType="FieldMetaType">
+            <annotation>
+               <documentation>Egyéb esetén: (SZUBJ_IND_CSALAS_MEGALAP_EGYEB)</documentation>
+            </annotation>
+            <simpleType>
+               <restriction base="string">
+                  <minLength value="1"/>
+                  <maxLength value="50"/>
+                  <pattern value="[\P{C}]*[^\s][\P{C}]*"/>
+               </restriction>
+            </simpleType>
+         </element>
          <element name="Field_1CXXXXC030A"
                   minOccurs="0"
                   type="tns:Enum_NAV_PMT25_0A0001H001A"
@@ -23827,6 +23839,20 @@
             <annotation>
                <documentation>Ügyfél hozzájárult az összeg visszautalásához: (SZUBJ_IND_UGYF_HOZZAJ)</documentation>
             </annotation>
+         </element>
+         <element name="Field_1CXXXXC027A"
+                  minOccurs="0"
+                  meta:metaType="FieldMetaType">
+            <annotation>
+               <documentation>A csalással érintett összegből lefoglalt összeg: (SZUBJ_IND_CSALASSAL)</documentation>
+            </annotation>
+            <simpleType>
+               <restriction base="string">
+                  <minLength value="1"/>
+                  <maxLength value="24"/>
+                  <pattern value="[\P{C}]*[^\s][\P{C}]*"/>
+               </restriction>
+            </simpleType>
          </element>
       </all>
    </complexType>
@@ -24137,20 +24163,6 @@
                </restriction>
             </simpleType>
          </element>
-         <element name="Field_1CXXXXC029A"
-                  minOccurs="0"
-                  meta:metaType="FieldMetaType">
-            <annotation>
-               <documentation>Egyéb esetén: (SZUBJ_IND_CSALAS_MEGALAP_EGYEB)</documentation>
-            </annotation>
-            <simpleType>
-               <restriction base="string">
-                  <minLength value="1"/>
-                  <maxLength value="50"/>
-                  <pattern value="[\P{C}]*[^\s][\P{C}]*"/>
-               </restriction>
-            </simpleType>
-         </element>
          <element name="Field_1CXXXXC031A"
                   minOccurs="0"
                   meta:metaType="FieldMetaType">
@@ -24172,6 +24184,14 @@
          <documentation>Csalásra utaló mintázat - Jóváírás</documentation>
       </annotation>
       <all>
+         <element name="Field_1DXXXXB013A"
+                  minOccurs="0"
+                  type="tns:Enum_NAV_PMT25_0A0001H001A"
+                  meta:metaType="FieldMetaType">
+            <annotation>
+               <documentation>Megkísérelt ügylet: (CSALAS_MINTA_MEGKIS_JOV)</documentation>
+            </annotation>
+         </element>
          <element name="Field_1DXXXXB002A"
                   minOccurs="0"
                   meta:metaType="FieldMetaType">
@@ -24378,6 +24398,14 @@
                   <pattern value="[0-9]+"/>
                </restriction>
             </simpleType>
+         </element>
+         <element name="Field_1DXXXXC026A"
+                  minOccurs="0"
+                  type="tns:Enum_NAV_PMT25_0A0001H001A"
+                  meta:metaType="FieldMetaType">
+            <annotation>
+               <documentation>Megkísérelt ügylet: (CSALAS_MINTA_MEGKIS_TERH)</documentation>
+            </annotation>
          </element>
          <element name="Field_1DXXXXC006A"
                   minOccurs="0"
